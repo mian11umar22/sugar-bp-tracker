@@ -1,33 +1,47 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
-html,
-body {
-  max-width: 100vw;
-  overflow-x: hidden;
-}
-
-body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  --primary: #5eba24;
+  --primary-hover: #4ea51f;
+  --primary-soft: #f0f9ea;
+  --surface: #ffffff;
+  --background: #f8fafc;
+  --text-main: #0f172a;
+  --text-muted: #64748b;
 }
 
 * {
   box-sizing: border-box;
   padding: 0;
   margin: 0;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: var(--background);
+  color: var(--text-main);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Base Styles */
+.glass-card {
+  @apply bg-white/70 backdrop-blur-xl border border-white/40 shadow-lg shadow-[#5eba24]/10;
+}
+
+.premium-shadow {
+  @apply shadow-2xl shadow-[#5eba24]/20;
+}
+
+.btn-primary {
+  @apply bg-[#5eba24] hover:bg-[#4ea51f] text-white font-bold py-2.5 px-5 rounded-xl transition-all duration-200 shadow-lg shadow-[#5eba24]/20 active:scale-95 flex items-center justify-center gap-2;
+}
+
+.input-field {
+  @apply w-full h-12 px-4 rounded-xl border border-slate-200 focus:border-[#5eba24] focus:ring-4 focus:ring-[#5eba24]/10 transition-all outline-none bg-white text-slate-700 placeholder:text-slate-400 font-medium;
 }
 
 a {
